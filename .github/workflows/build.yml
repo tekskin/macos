@@ -50,7 +50,7 @@ jobs:
             ghcr.io/${{ github.repository }}
           tags: |
             type=raw,value=latest,priority=100
-            type=raw,value=${{ vars.MAJOR }}.${{ vars.MINOR }}
+            type=raw,value=${{ vars.MAJOR || '0' }}.${{ vars.MINOR || github.run_number }},priority=200
           labels: |
             org.opencontainers.image.title=${{ vars.NAME }}
         env:
@@ -109,6 +109,7 @@ jobs:
         run: gh release upload "v${{ steps.meta.outputs.version }}" "macos-${{ steps.meta.outputs.version }}-linux-amd64.tar.gz" --clobber
       -
         name: Increment version variable
+        if: ${{ vars.MAJOR != '' && vars.MINOR != '' }}
         uses: action-pack/bump@v2
         with:
           token: ${{ secrets.REPO_ACCESS_TOKEN }}
