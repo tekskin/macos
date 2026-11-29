@@ -18,7 +18,7 @@ jobs:
     permissions:
       actions: write
       packages: write
-      contents: read
+      contents: write
     steps:
       -
         name: Checkout
@@ -91,7 +91,7 @@ jobs:
         with:
           tag: "v${{ steps.meta.outputs.version }}"
           title: "v${{ steps.meta.outputs.version }}"
-          token: ${{ secrets.REPO_ACCESS_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       -
         name: Export Docker image archive
         shell: bash
@@ -105,14 +105,14 @@ jobs:
       -
         name: Upload Docker image archive
         env:
-          GH_TOKEN: ${{ secrets.REPO_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "v${{ steps.meta.outputs.version }}" "macos-${{ steps.meta.outputs.version }}-linux-amd64.tar.gz" --clobber
       -
         name: Increment version variable
         if: ${{ vars.MAJOR != '' && vars.MINOR != '' }}
         uses: action-pack/bump@v2
         with:
-          token: ${{ secrets.REPO_ACCESS_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       -
         name: Send mail
         uses: action-pack/send-mail@v1
