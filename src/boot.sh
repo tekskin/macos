@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 # Docker environment variables
 : "${SMM:=""}"             # Enable SMM
+: "${SMC:="N"}"            # Enable QEMU Apple SMC
 : "${LOGO:=""}"            # Enable logo
 : "${CLEAR:=""}"           # Clear NVRAM
 : "${PICKER:="N"}"         # Show picker
@@ -550,9 +551,12 @@ BOOT_OPTS+=" -global ICH9-LPC.disable_s3=1"
 BOOT_OPTS+=" -global ICH9-LPC.disable_s4=1"
 BOOT_OPTS+=" -global ICH9-LPC.acpi-pci-hotplug-with-bridge-support=off"
 
-# Decode the Apple SMC key at runtime rather than storing it as plain text.
-osk=$(echo "bheuneqjbexolgurfrjbeqfthneqrqcyrnfrqbagfgrny(p)NccyrPbzchgreVap" | tr 'A-Za-z' 'N-ZA-Mn-za-m')
-BOOT_OPTS+=" -device isa-applesmc,osk=$osk"
+# Keep QEMU's Apple SMC optional; the bundled OpenCore loads VirtualSMC.
+if enabled "$SMC"; then
+  # Decode the Apple SMC key at runtime rather than storing it as plain text.
+  osk=$(echo "bheuneqjbexolgurfrjbeqfthneqrqcyrnfrqbagfgrny(p)NccyrPbzchgreVap" | tr 'A-Za-z' 'N-ZA-Mn-za-m')
+  BOOT_OPTS+=" -device isa-applesmc,osk=$osk"
+fi
 
 # OVMF
 prepareUefiRom

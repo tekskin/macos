@@ -107,6 +107,7 @@ An empty default means the variable is unset and its value is determined automat
 |---|---|---|
 | `PICKER` | `N` | Shows the OpenCore boot picker. |
 | `SMM` | `N` | Enables System Management Mode. |
+| `SMC` | `N` | Enables QEMU's Apple SMC device. Disabled by default because the bundled OpenCore loads VirtualSMC; set to `Y` for compatibility testing. |
 | `LOGO` | `Y` | Enables the custom boot logo. |
 | `BOOT_INDEX` | `9` | Boot priority index for the OpenCore boot media. |
 | `MEDIA_TYPE` |  | Device type used for installation media. |

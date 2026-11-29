@@ -32,10 +32,12 @@ MacOS inside a Docker container.
 ```yaml
 services:
   macos:
-    image: dockurr/macos
+    image: ghcr.io/tekskin/macos:latest
+    build: .
     container_name: macos
     environment:
       VERSION: "15"
+      SMC: "N"
     devices:
       - /dev/kvm
       - /dev/net/tun
@@ -50,6 +52,16 @@ services:
     restart: always
     stop_grace_period: 2m
 ```
+
+Build and start this repository's image with `docker compose up -d --build`. It disables QEMU's Apple SMC device by default; set `SMC: "Y"` only if you need to test compatibility with it.
+
+The manual **Build** workflow publishes the image to GHCR and attaches a compressed Docker image archive to its GitHub Release. Download the `macos-<version>-linux-amd64.tar.gz` asset, then load it on another Docker host:
+
+```shell
+docker load --input macos-<version>-linux-amd64.tar.gz
+```
+
+You can also pull the hosted image directly with `docker pull ghcr.io/tekskin/macos:latest`.
 
 ##### Docker CLI:
 

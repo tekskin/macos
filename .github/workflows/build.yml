@@ -78,6 +78,21 @@ jobs:
           title: "v${{ steps.meta.outputs.version }}"
           token: ${{ secrets.REPO_ACCESS_TOKEN }}
       -
+        name: Export Docker image archive
+        shell: bash
+        env:
+          GHCR_IMAGE: ghcr.io/${{ github.repository }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -Eeuo pipefail
+          docker pull "$GHCR_IMAGE:latest"
+          docker save "$GHCR_IMAGE:latest" | gzip -1 > "macos-${VERSION}-linux-amd64.tar.gz"
+      -
+        name: Upload Docker image archive
+        env:
+          GH_TOKEN: ${{ secrets.REPO_ACCESS_TOKEN }}
+        run: gh release upload "v${{ steps.meta.outputs.version }}" "macos-${{ steps.meta.outputs.version }}-linux-amd64.tar.gz" --clobber
+      -
         name: Increment version variable
         uses: action-pack/bump@v2
         with:

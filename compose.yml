@@ -1,9 +1,11 @@
 services:
   macos:
-    image: dockurr/macos
+    image: ghcr.io/tekskin/macos:latest
+    build: .
     container_name: macos
     environment:
       VERSION: "15"
+      SMC: "N"
     devices:
       - /dev/kvm
       - /dev/net/tun
